@@ -6,7 +6,7 @@
 .echo{top:20%;left:5%;right:18%;transform:rotate(-3deg);animation:echoDrift 4.7s linear both;opacity:.65;z-index:1}.echo span{font-size:9px;color:#e4b2c4;display:block}.incoming{position:absolute;top:68%;left:27%;right:4%;text-align:right;font-size:clamp(11px,2.5vw,18px);font-weight:700;opacity:.5;color:#dccbd9;pointer-events:none;transform:rotate(3deg);animation:incomingDrift 4.7s linear both;text-shadow:1px 1px #000;z-index:1}.weakpoint.aimed{background:#ffcf5640;outline:2px solid #fff0ae;outline-offset:3px}.reticle.locked{width:52px;height:52px;transform:translate(-50%,-50%);border:2px solid #fff4ad;box-shadow:0 0 12px #ffbe56;z-index:4}.reticle.locked:before,.reticle.locked:after{background:#fff4ad}#fireAim{min-width:65px;border-radius:5px;background:#ae2855}#fireAim:disabled{opacity:.35;cursor:default}.ammo{min-width:0}.ammo .loaded{min-width:0}.loaded strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}@keyframes echoDrift{from{translate:0 0}to{translate:-9% -15px;opacity:.1}}@keyframes incomingDrift{from{translate:15% 0;opacity:.1}to{translate:0 -7px;opacity:.55}}@media(max-width:480px){.ammo button{padding:4px 6px;font-size:12px}.ammo .loaded{gap:4px}.loaded small{font-size:9px}#fireAim{min-width:48px}.incoming{top:72%}}
 </style><style>
 .court-back{background:#261b26;perspective:none}.court-art{width:100%;height:100%;position:absolute;inset:0;transition:transform .65s cubic-bezier(.2,.8,.2,1);transform:scale(1.08) translateX(var(--pan,0%))}.speaker{top:8%;height:83%;width:40%;pointer-events:none}.portrait-art{height:91%;width:100%;filter:drop-shadow(0 5px 5px #0009)}.speaker strong{font-size:15px;transform:skew(-7deg);background:#17121f;border:2px solid #dec5a1}.moving-line{z-index:2;left:11%;right:11%;top:45%;background:linear-gradient(90deg,transparent,#120c19dc 12%,#120c19dc 88%,transparent);font-style:italic}.weakpoint{color:#ffda62;text-shadow:2px 2px #190e04,0 0 10px #ffae3270}.reticle{position:absolute;bottom:12%;left:50%;transform:translateX(-50%);width:35px;height:35px;border:1px solid #fff9;border-radius:50%;pointer-events:none;z-index:3}.reticle:before,.reticle:after{content:'';position:absolute;background:#fff9;left:50%;top:50%;transform:translate(-50%,-50%)}.reticle:before{width:45px;height:1px}.reticle:after{height:45px;width:1px}.projectile{position:absolute;z-index:5;width:34px;height:9px;border-radius:70% 10% 10% 70%;background:linear-gradient(90deg,#ff7c19,#fff7c1);box-shadow:-15px 0 18px 5px #ffb441;pointer-events:none}.impact{clip-path:polygon(0 18%,100% 0,100% 82%,0 100%);font-size:clamp(34px,9vw,90px);background:#111b!important}.impact.good{color:#ffe797}.impact.bad{color:#ff507a}.debate-top,.debate-foot{z-index:3}.ammo .loaded{border-radius:24px 4px 4px 24px}.evidence{display:none}.ammo{margin:0}.ammo button{min-height:40px}.dialog{z-index:10}.dossier .e-card{margin-top:4px;flex-shrink:0}.camera-in{animation:camIn .45s ease-out}@keyframes camIn{from{opacity:.35;transform:translateX(12%) scale(1.09)}to{opacity:1;transform:none}}.focus-on .moving-line{filter:drop-shadow(0 0 8px #70e5ff)}.focus-on .reticle{border-color:#70e5ff;box-shadow:0 0 13px #70e5ff}.focus-meter{color:#9be9ff}.debate-foot{align-items:center}.debate-foot button{min-height:24px;padding:2px 9px;font-size:12px}.noise{position:absolute;z-index:3;left:8%;top:31%;font-size:clamp(14px,3vw,22px);font-weight:900;color:#eaa2de;background:#35172fba;transform:rotate(-8deg);border:1px solid #bc6ba3;pointer-events:auto}.noise.cleared{opacity:0;pointer-events:none;transition:opacity .15s}.debate-top span:last-child{max-width:65%;text-align:right}@media(max-height:450px){.speaker{top:5%;height:90%}.ammo button{min-height:30px}.moving-line{font-size:clamp(16px,4vh,25px)}.debate-foot button{min-height:22px}.dossier{justify-content:flex-start}.dossier-head{flex-shrink:0}}
-</style><style>.finished-court{position:absolute;inset:-5%;background-image:url("assets/6beccd05307f0f2f572566a375c1aa53d890e4f2c5e400426812a4af96b2c3f8.jpeg");background-size:cover;background-position:center 52%;transform:translateX(var(--court-pan,0%));animation:courtEntrance .38s ease-out both}.court-vignette{box-shadow:inset 0 0 48px #09061080;background:linear-gradient(180deg,#09061019,transparent 35%,#09061035)}@keyframes courtEntrance{from{opacity:.78;transform:translateX(var(--court-pan,0%)) scale(1.035)}to{opacity:1;transform:translateX(var(--court-pan,0%)) scale(1)}}@media(prefers-reduced-motion:reduce){.finished-court{animation:none}}</style><div id="app"><header><span>反証 // 学級裁判 <small>Ver.3.14</small></span><span id="status"></span></header><div class="bar"><i id="bar"></i></div><main id="stage"></main><div id="feedback" aria-live="polite"></div><div id="bottom"></div></div><style>
+</style><style>.finished-court{position:absolute;inset:-5%;background-image:url("assets/6beccd05307f0f2f572566a375c1aa53d890e4f2c5e400426812a4af96b2c3f8.jpeg");background-size:cover;background-position:center 52%;transform:translateX(var(--court-pan,0%));animation:courtEntrance .38s ease-out both}.court-vignette{box-shadow:inset 0 0 48px #09061080;background:linear-gradient(180deg,#09061019,transparent 35%,#09061035)}@keyframes courtEntrance{from{opacity:.78;transform:translateX(var(--court-pan,0%)) scale(1.035)}to{opacity:1;transform:translateX(var(--court-pan,0%)) scale(1)}}@media(prefers-reduced-motion:reduce){.finished-court{animation:none}}</style><div id="app"><header><span>反証 // 学級裁判 <small>Ver.3.20</small></span><span id="status"></span></header><div class="bar"><i id="bar"></i></div><main id="stage"></main><div id="feedback" aria-live="polite"></div><div id="bottom"></div></div><style>
 .court-back{overflow:hidden;background:#17121f}.court-world{position:absolute;inset:0;width:100%;height:100%;display:block}.speaker{left:var(--speaker-x,50%);transform:translateX(-50%);width:clamp(150px,39%,340px);height:83%;top:7%;z-index:1}.speaker.camera-in{animation:portraitEnter .35s ease-out both}@keyframes portraitEnter{from{opacity:.15;transform:translateX(-45%) scale(.93)}to{opacity:1;transform:translateX(-50%) scale(1)}}.speaker .portrait-art{transform-origin:50% 100%;animation:breathe 3.1s ease-in-out infinite alternate}@keyframes breathe{to{transform:scaleY(1.014)}}.speaker strong{white-space:nowrap}.court-vignette{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 65px #090610aa}.camera-label{position:absolute;right:10px;top:34px;font-size:10px;color:#e8cba9;letter-spacing:1px;pointer-events:none}.reaction-scene .portrait-art{filter:drop-shadow(0 5px 9px #0008)}@media(prefers-reduced-motion:reduce){.speaker .portrait-art,.speaker.camera-in{animation:none}}@media(max-height:450px){.speaker{height:88%;top:2%}.camera-label{display:none}}
 </style><style>
 .cut-verdict{position:relative;isolation:isolate;overflow:hidden;min-height:130px;padding:22px 12px;text-align:center;background:#1c101f;border-block:2px solid #f44976;margin:0 0 12px;display:grid;place-content:center;transform:skewY(-2deg);animation:cut-in .42s cubic-bezier(.12,.8,.15,1) both}.cut-verdict:before{content:'';position:absolute;inset:-40%;z-index:-1;background:repeating-conic-gradient(from 17deg at 50% 50%,#ff346d 0deg 1deg,transparent 1deg 12deg),radial-gradient(ellipse,#65152f,#130c20 70%);animation:cut-rays .65s ease-out both}.cut-verdict strong{font-size:clamp(30px,7vw,65px);font-weight:1000;letter-spacing:.08em;color:#fff;text-shadow:3px 4px #8e1237,-2px -1px #ff7094;transform:skewY(2deg);line-height:1.2}.cut-verdict small{font-size:11px;letter-spacing:.42em;color:#ffc6d4}.cut-evidence{font-size:12px;letter-spacing:.1em;color:#ffc35e}.camera-label{border-left:3px solid #e6ac65;background:linear-gradient(90deg,#20141ddd,transparent);padding:5px 14px}.portrait-art{filter:drop-shadow(5px 8px 5px #100b1a88)}@keyframes cut-in{from{opacity:0;transform:translateX(-105%) skewY(-2deg)}to{opacity:1;transform:translateX(0) skewY(-2deg)}}@keyframes cut-rays{from{transform:scale(1.7) rotate(-12deg)}to{transform:scale(1) rotate(0)}}@media(prefers-reduced-motion:reduce){.cut-verdict,.cut-verdict:before{animation:none}}
@@ -524,7 +524,7 @@ const style56=document.createElement('style');style56.textContent=`#stage.court:
 // Revision 57: keep noise taps single-shot and reject stale targets.
 const clear57=clearNoise;clearNoise=function(el){if(mode!=='debate'||!el?.isConnected||!stage.contains(el)||clearedNoise||modal||shotLock)return;clear57(el)};
 const shoot57=shoot;shoot=function(ev){if(mode!=='debate'||!ev.currentTarget?.isConnected||!stage.contains(ev.currentTarget))return;shoot57(ev)};
-const render57=render;render=function(){render57();if(mode!=='debate')return;const n=stage.querySelector('.interference');if(n){n.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&e.isPrimary){e.preventDefault();clearNoise(n)}});}};
+const render57=render;render=function(){render57();if(mode!=='debate')return;const n=stage.querySelector('.interference');if(n){/* Noise is cleared by its existing click handler, after the complete touch. Removing the target on pointerdown retargeted the synthesized click to the underlying weakpoint. */}};
 const css57=document.createElement('style');css57.textContent=`#stage.court:has(#movingLine) .interference{min-height:44px;max-width:40%;white-space:normal;line-height:1.15;z-index:12}#stage.court:has(#movingLine) .weakpoint{display:inline-block;min-height:32px;line-height:1.5;max-width:100%}`;document.head.append(css57);
 
 // Revision 58: show placement status without dimming the original illustrations.
@@ -2086,14 +2086,22 @@ const reaction311=showReaction;showReaction=function(){
 </style><script>
 const cutArt312Source='assets/84f51bd64836dda571d68141b0dfb3a73ac8d42905259e180bd6ca3e1b411778.webp';
 const cutArt312Img=new Image();cutArt312Img.src=cutArt312Source;
-const set312=set;set=function(){stage.classList.remove('cut-in312');return set312.apply(this,arguments)};
+const cutArt315Source='assets/28e3e188aa99622968572ce300eab456b356f33a4f305a569cf201effa1613e9.webp';
+const cutArt315Img=new Image();cutArt315Img.src=cutArt315Source;
+const cutArt316Source="assets/01ccb93505d56349189a41b6701e6a8bcf0eb528b9c046adc8236302b8662f4e.webp";
+const cutArt316Img=new Image();cutArt316Img.src=cutArt316Source;
+const cutArt317Source="assets/4212b050387336a8681fb4aece7cd22809b01577d73a427826b5df5d302640a9.webp";
+const cutArt317Img=new Image();cutArt317Img.src=cutArt317Source;
+const cutArt318Source="assets/bf4496d96e776103654d97492f6af5ac109416ba098882b6626cb7b5ca8ed907.webp";
+const cutArt318Img=new Image();cutArt318Img.src=cutArt318Source;
+const set312=set;set=function(){stage.classList.remove('cut-in312','cut-second315','cut-third316','cut-fourth317','cut-fifth318');return set312.apply(this,arguments)};
 const reaction312=showReaction;showReaction=function(){
  reaction312.apply(this,arguments);
- if(mode!=='break'||round!==0||reactionIndex!==0)return;
+ if(mode!=='break'||(round<0||round>4)||reactionIndex!==0)return;
  const verdict=stage.querySelector('.cut-verdict'),evidence=stage.querySelector('.cut-evidence'),why=stage.querySelector(':scope > p');
  if(!verdict||!evidence||!why)return;
- stage.classList.add('cut-in312');
- const art=document.createElement('img');art.className='cut-art312';art.src=cutArt312Source;art.alt='反証を受けて動揺する霧島';
+ stage.classList.add('cut-in312');if(round>=1)stage.classList.add('cut-second315');if(round===2)stage.classList.add('cut-third316');if(round===3)stage.classList.add('cut-fourth317');if(round===4)stage.classList.add('cut-fifth318');
+ const art=document.createElement('img');art.className='cut-art312';art.src=round===4?cutArt318Source:round===3?cutArt317Source:round===2?cutArt316Source:round===1?cutArt315Source:cutArt312Source;art.alt=round===4?'観測ノートで面会の矛盾を突かれた霧島':round===3?'温室の写真で矛盾を明らかにする白石':round===2?'入退室ログの矛盾を突かれた霧島':round===1?'録音の矛盾に気づく三枝':'反証を受けて動揺する霧島';
  const shade=document.createElement('div');shade.className='cut-shade312';shade.setAttribute('aria-hidden','true');
  const panel=document.createElement('div');panel.className='cut-copy312';const sentenceBreak=why.textContent.indexOf('。')+1;if(sentenceBreak>0&&sentenceBreak<why.textContent.length){const whole=why.textContent;why.replaceChildren(document.createTextNode(whole.slice(0,sentenceBreak)),document.createElement('br'),document.createTextNode(whole.slice(sentenceBreak)));}panel.append(verdict,evidence,why);
  stage.prepend(art,shade);stage.append(panel);
@@ -2134,5 +2142,40 @@ const opening313=courtOpening309;courtOpening309=function(){
 #stage.court:has(#movingLine) .speaker .portrait-art{height:auto;aspect-ratio:240/310;max-height:88%;bottom:calc(25% - min(4.5vh,32px));clip-path:none}
 }
 </style>
+<style id="second-cut315">
+@media(orientation:portrait){
+ #stage.cut-second315 .cut-art312{height:76%;width:100%;object-position:75% 25%;}
+ #stage.cut-second315 .cut-shade312{background:linear-gradient(180deg,transparent 28%,#170e2340 52%,#170e23e8 70%,#170e23 79%);}
+ #stage.cut-second315 .cut-copy312{position:absolute;left:3%;bottom:12px;width:94%;margin:0;padding:5px 0;gap:4px;}
+ #stage.cut-second315{justify-content:flex-end}
+ #stage.cut-second315 .cut-verdict strong{font-size:clamp(20px,6vw,30px)}
+ #stage.cut-second315 .cut-evidence{font-size:clamp(15px,3.5vh,21px)}
+ #stage.cut-second315 .cut-copy312 p{font-size:clamp(13px,3.0vh,17px);line-height:1.3}
+}
+</style>
+<style id="portrait317">@media(orientation:portrait){#stage.cut-fourth317 .cut-art312{object-position:92% 25%;}}</style>
+<style id="fifth318">@media(orientation:portrait){#stage.cut-fifth318 .cut-art312{object-position:80% 18%;height:68%;}#stage.cut-fifth318 .cut-shade312{background:linear-gradient(180deg,transparent 26%,#170e2350 40%,#170e23e8 62%,#170e23 72%);}}</style>
+<style id="opening-portrait320">
+/* Dedicated portrait composition, not a crop of the wide courtroom. */
+#stage.court-opening309 .opening-portrait320 {display:none}
+@media(orientation:portrait){
+ #stage.court-opening309 .opening-art309 {display:none}
+ #stage.court-opening309 .opening-portrait320 {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 48%;z-index:1;display:block}
+ #stage.court-opening309 .opening-caption309 {bottom:5%}
+}
+@media(orientation:portrait) and (max-aspect-ratio:3/5){
+ #stage.court-opening309 .opening-portrait320 {object-fit:contain}
+}
+</style><script>
+const openingPortrait320Source="assets/2ce33976d5fff893a51492eb0e66fc4d0caa8e12b935aa66317be0038484b82b.webp";
+const openingPortrait320Image=new Image();openingPortrait320Image.src=openingPortrait320Source;
+const opening320=courtOpening309;
+courtOpening309=function(){
+ opening320.apply(this,arguments);
+ if(mode!=='courtOpening'||!stage.classList.contains('court-opening309'))return;
+ const portrait=document.createElement('img');portrait.className='opening-portrait320';portrait.alt='白石、三枝、霧島がそれぞれの証言台に立つ星の裁判場';portrait.src=openingPortrait320Source;
+ stage.insertBefore(portrait,stage.querySelector('.opening-caption309'));
+};
+</script>
 </html>
 <!-- Revision 246: direct post-refutation reactions to match dialogue. -->
