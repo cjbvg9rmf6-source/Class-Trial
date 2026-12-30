@@ -6,7 +6,7 @@
 .echo{top:20%;left:5%;right:18%;transform:rotate(-3deg);animation:echoDrift 4.7s linear both;opacity:.65;z-index:1}.echo span{font-size:9px;color:#e4b2c4;display:block}.incoming{position:absolute;top:68%;left:27%;right:4%;text-align:right;font-size:clamp(11px,2.5vw,18px);font-weight:700;opacity:.5;color:#dccbd9;pointer-events:none;transform:rotate(3deg);animation:incomingDrift 4.7s linear both;text-shadow:1px 1px #000;z-index:1}.weakpoint.aimed{background:#ffcf5640;outline:2px solid #fff0ae;outline-offset:3px}.reticle.locked{width:52px;height:52px;transform:translate(-50%,-50%);border:2px solid #fff4ad;box-shadow:0 0 12px #ffbe56;z-index:4}.reticle.locked:before,.reticle.locked:after{background:#fff4ad}#fireAim{min-width:65px;border-radius:5px;background:#ae2855}#fireAim:disabled{opacity:.35;cursor:default}.ammo{min-width:0}.ammo .loaded{min-width:0}.loaded strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}@keyframes echoDrift{from{translate:0 0}to{translate:-9% -15px;opacity:.1}}@keyframes incomingDrift{from{translate:15% 0;opacity:.1}to{translate:0 -7px;opacity:.55}}@media(max-width:480px){.ammo button{padding:4px 6px;font-size:12px}.ammo .loaded{gap:4px}.loaded small{font-size:9px}#fireAim{min-width:48px}.incoming{top:72%}}
 </style><style>
 .court-back{background:#261b26;perspective:none}.court-art{width:100%;height:100%;position:absolute;inset:0;transition:transform .65s cubic-bezier(.2,.8,.2,1);transform:scale(1.08) translateX(var(--pan,0%))}.speaker{top:8%;height:83%;width:40%;pointer-events:none}.portrait-art{height:91%;width:100%;filter:drop-shadow(0 5px 5px #0009)}.speaker strong{font-size:15px;transform:skew(-7deg);background:#17121f;border:2px solid #dec5a1}.moving-line{z-index:2;left:11%;right:11%;top:45%;background:linear-gradient(90deg,transparent,#120c19dc 12%,#120c19dc 88%,transparent);font-style:italic}.weakpoint{color:#ffda62;text-shadow:2px 2px #190e04,0 0 10px #ffae3270}.reticle{position:absolute;bottom:12%;left:50%;transform:translateX(-50%);width:35px;height:35px;border:1px solid #fff9;border-radius:50%;pointer-events:none;z-index:3}.reticle:before,.reticle:after{content:'';position:absolute;background:#fff9;left:50%;top:50%;transform:translate(-50%,-50%)}.reticle:before{width:45px;height:1px}.reticle:after{height:45px;width:1px}.projectile{position:absolute;z-index:5;width:34px;height:9px;border-radius:70% 10% 10% 70%;background:linear-gradient(90deg,#ff7c19,#fff7c1);box-shadow:-15px 0 18px 5px #ffb441;pointer-events:none}.impact{clip-path:polygon(0 18%,100% 0,100% 82%,0 100%);font-size:clamp(34px,9vw,90px);background:#111b!important}.impact.good{color:#ffe797}.impact.bad{color:#ff507a}.debate-top,.debate-foot{z-index:3}.ammo .loaded{border-radius:24px 4px 4px 24px}.evidence{display:none}.ammo{margin:0}.ammo button{min-height:40px}.dialog{z-index:10}.dossier .e-card{margin-top:4px;flex-shrink:0}.camera-in{animation:camIn .45s ease-out}@keyframes camIn{from{opacity:.35;transform:translateX(12%) scale(1.09)}to{opacity:1;transform:none}}.focus-on .moving-line{filter:drop-shadow(0 0 8px #70e5ff)}.focus-on .reticle{border-color:#70e5ff;box-shadow:0 0 13px #70e5ff}.focus-meter{color:#9be9ff}.debate-foot{align-items:center}.debate-foot button{min-height:24px;padding:2px 9px;font-size:12px}.noise{position:absolute;z-index:3;left:8%;top:31%;font-size:clamp(14px,3vw,22px);font-weight:900;color:#eaa2de;background:#35172fba;transform:rotate(-8deg);border:1px solid #bc6ba3;pointer-events:auto}.noise.cleared{opacity:0;pointer-events:none;transition:opacity .15s}.debate-top span:last-child{max-width:65%;text-align:right}@media(max-height:450px){.speaker{top:5%;height:90%}.ammo button{min-height:30px}.moving-line{font-size:clamp(16px,4vh,25px)}.debate-foot button{min-height:22px}.dossier{justify-content:flex-start}.dossier-head{flex-shrink:0}}
-</style><style>.finished-court{position:absolute;inset:-5%;background-image:url("assets/6beccd05307f0f2f572566a375c1aa53d890e4f2c5e400426812a4af96b2c3f8.jpeg");background-size:cover;background-position:center 52%;transform:translateX(var(--court-pan,0%));animation:courtEntrance .38s ease-out both}.court-vignette{box-shadow:inset 0 0 48px #09061080;background:linear-gradient(180deg,#09061019,transparent 35%,#09061035)}@keyframes courtEntrance{from{opacity:.78;transform:translateX(var(--court-pan,0%)) scale(1.035)}to{opacity:1;transform:translateX(var(--court-pan,0%)) scale(1)}}@media(prefers-reduced-motion:reduce){.finished-court{animation:none}}</style><div id="app"><header><span>反証 // 学級裁判 <small>Ver.3.40</small></span><span id="status"></span></header><div class="bar"><i id="bar"></i></div><main id="stage"></main><div id="feedback" aria-live="polite"></div><div id="bottom"></div></div><style>
+</style><style>.finished-court{position:absolute;inset:-5%;background-image:url("assets/6beccd05307f0f2f572566a375c1aa53d890e4f2c5e400426812a4af96b2c3f8.jpeg");background-size:cover;background-position:center 52%;transform:translateX(var(--court-pan,0%));animation:courtEntrance .38s ease-out both}.court-vignette{box-shadow:inset 0 0 48px #09061080;background:linear-gradient(180deg,#09061019,transparent 35%,#09061035)}@keyframes courtEntrance{from{opacity:.78;transform:translateX(var(--court-pan,0%)) scale(1.035)}to{opacity:1;transform:translateX(var(--court-pan,0%)) scale(1)}}@media(prefers-reduced-motion:reduce){.finished-court{animation:none}}</style><div id="app"><header><span>反証 // 学級裁判 <small>Ver.3.50</small></span><span id="status"></span></header><div class="bar"><i id="bar"></i></div><main id="stage"></main><div id="feedback" aria-live="polite"></div><div id="bottom"></div></div><style>
 .court-back{overflow:hidden;background:#17121f}.court-world{position:absolute;inset:0;width:100%;height:100%;display:block}.speaker{left:var(--speaker-x,50%);transform:translateX(-50%);width:clamp(150px,39%,340px);height:83%;top:7%;z-index:1}.speaker.camera-in{animation:portraitEnter .35s ease-out both}@keyframes portraitEnter{from{opacity:.15;transform:translateX(-45%) scale(.93)}to{opacity:1;transform:translateX(-50%) scale(1)}}.speaker .portrait-art{transform-origin:50% 100%;animation:breathe 3.1s ease-in-out infinite alternate}@keyframes breathe{to{transform:scaleY(1.014)}}.speaker strong{white-space:nowrap}.court-vignette{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 65px #090610aa}.camera-label{position:absolute;right:10px;top:34px;font-size:10px;color:#e8cba9;letter-spacing:1px;pointer-events:none}.reaction-scene .portrait-art{filter:drop-shadow(0 5px 9px #0008)}@media(prefers-reduced-motion:reduce){.speaker .portrait-art,.speaker.camera-in{animation:none}}@media(max-height:450px){.speaker{height:88%;top:2%}.camera-label{display:none}}
 </style><style>
 .cut-verdict{position:relative;isolation:isolate;overflow:hidden;min-height:130px;padding:22px 12px;text-align:center;background:#1c101f;border-block:2px solid #f44976;margin:0 0 12px;display:grid;place-content:center;transform:skewY(-2deg);animation:cut-in .42s cubic-bezier(.12,.8,.15,1) both}.cut-verdict:before{content:'';position:absolute;inset:-40%;z-index:-1;background:repeating-conic-gradient(from 17deg at 50% 50%,#ff346d 0deg 1deg,transparent 1deg 12deg),radial-gradient(ellipse,#65152f,#130c20 70%);animation:cut-rays .65s ease-out both}.cut-verdict strong{font-size:clamp(30px,7vw,65px);font-weight:1000;letter-spacing:.08em;color:#fff;text-shadow:3px 4px #8e1237,-2px -1px #ff7094;transform:skewY(2deg);line-height:1.2}.cut-verdict small{font-size:11px;letter-spacing:.42em;color:#ffc6d4}.cut-evidence{font-size:12px;letter-spacing:.1em;color:#ffc35e}.camera-label{border-left:3px solid #e6ac65;background:linear-gradient(90deg,#20141ddd,transparent);padding:5px 14px}.portrait-art{filter:drop-shadow(5px 8px 5px #100b1a88)}@keyframes cut-in{from{opacity:0;transform:translateX(-105%) skewY(-2deg)}to{opacity:1;transform:translateX(0) skewY(-2deg)}}@keyframes cut-rays{from{transform:scale(1.7) rotate(-12deg)}to{transform:scale(1) rotate(0)}}@media(prefers-reduced-motion:reduce){.cut-verdict,.cut-verdict:before{animation:none}}
@@ -274,7 +274,7 @@ const start22=startRound;startRound=function(){lastAngle22=null;lastRound22=-1;s
 
 
 // Revision 23: scene-specific artwork; existing four panels retained pending matching artwork.
-const comic23Images={"1": "assets/c829866a495455b73f437b209788f437ce45f62f2aa3efb81e5356cb6f128d57.webp", "2": "assets/22a7ef0513c2c4c92f5c449ff1de95416cc0e1ade8e4c3ab9cabd7caf06aa805.webp", "3": "assets/5425cfa90b2080454effe20e26b34cccdb1aafed081f0ecc7a1e3180dd5fd878.webp", "0": "assets/4236de634165c90e3417143f1eeb43e3f241b408f726bcc8e11b62518ea86957.webp", "4": "assets/30f0bbeafd3ed580ce503f7bd81240da900d3448466f05c69355984948f1aff9.webp", "5": "assets/dfa78b2be92b3e2a919bacccaf9a202435a769543e5fdcbdbad19c796b25333c.webp", "6": "assets/c9db709b4b4c1a7d89208f31d60f2c61d0f8812a51f9e9b39dc6936df962dbe6.webp"};
+const comic23Images={"1": "assets/c829866a495455b73f437b209788f437ce45f62f2aa3efb81e5356cb6f128d57.webp", "2": "assets/22a7ef0513c2c4c92f5c449ff1de95416cc0e1ade8e4c3ab9cabd7caf06aa805.webp", "3": "assets/33b132399443cd59c6630f9946b9ce613711ddb9253ab908bb068255dc44aa79.webp", "0": "assets/4236de634165c90e3417143f1eeb43e3f241b408f726bcc8e11b62518ea86957.webp", "4": "assets/30f0bbeafd3ed580ce503f7bd81240da900d3448466f05c69355984948f1aff9.webp", "5": "assets/dfa78b2be92b3e2a919bacccaf9a202435a769543e5fdcbdbad19c796b25333c.webp", "6": "assets/c9db709b4b4c1a7d89208f31d60f2c61d0f8812a51f9e9b39dc6936df962dbe6.webp"};
 const comic23OldArt=comicArt;
 comicArt=function(i){return comic23Images[i]?`<img class="comic23-art" src="${comic23Images[i]}" alt="${comicNames[i]}" draggable="false">`:comic23OldArt(i)};
 const comic23Style=document.createElement('style');comic23Style.textContent=`
@@ -311,7 +311,7 @@ function hoshinoEvidence284(e,index){
   ? `<article class="file25body hoshino-evidence284"><figure>${portrait('星野',mood)}<figcaption>星野 凪（人物イメージ）</figcaption></figure><div class="hoshino-evidence-text284">${text}</div></article>`
   : `<article class="file25body">${text}</article>`;
 }
-function file25Markup(inTrial){const e=E[file25index];return `<div class="file25head"><b>証拠ファイル / EVIDENCE</b><span>${file25index+1} / ${E.length}</span>${inTrial?'<button onclick="file25Close()">閉じる</button>':''}</div><div class="file25"><nav class="file25nav" aria-label="証拠一覧">${E.map((x,i)=>`<button aria-pressed="${i===file25index}" onclick="file25Choose(${i})">${String(i+1).padStart(2,'0')}　${x[0]}</button>`).join('')}</nav>${hoshinoEvidence284(e,file25index)}</div>${inTrial?'<div class="file25actions"><button class="hot" onclick="file25Load()">この証拠を言弾に装填</button></div>':''}`}
+function file25Markup(inTrial){const e=E[file25index];return `<div class="file25head"><b>証拠ファイル / EVIDENCE</b><span>${file25index+1} / ${E.length}</span>${inTrial?'<button onclick="file25Close()">閉じる</button>':''}</div><div class="file25"><nav class="file25nav" aria-label="証拠一覧">${E.map((x,i)=>`<button aria-pressed="${i===file25index}" onclick="file25Choose(${i})"><span class="file25num341">${String(i+1).padStart(2,'0')}　</span>${x[0]}</button>`).join('')}</nav>${hoshinoEvidence284(e,file25index)}</div>${inTrial?'<div class="file25actions"><button class="hot" onclick="file25Load()">この証拠を言弾に装填</button></div>':''}`}
 function file25Choose(i){file25index=i;const d=stage.querySelector('.file25dialog');if(d)d.innerHTML=file25Markup(true);else if(mode==='brief')brief25Paint()}
 function file25Close(){stage.querySelector('.file25dialog')?.remove();modal=false}
 function file25Load(){file25Close();selectE(file25index)}
@@ -1148,7 +1148,7 @@ previewComic142=function(i){
 @media (orientation:landscape){.comic-stage .comic-pool{grid-template-columns:repeat(4,minmax(0,1fr));height:clamp(76px,26dvh,150px)}.comic-stage .comic-pool>div[hidden]{display:none!important}.comic-stage .comic-pool .comic-choice{padding-bottom:0!important;padding-right:44px!important;display:flex;flex-direction:column}.comic-stage .comic-pool .comic-choice small{position:static;height:auto;min-height:12px;display:block;font-size:10px;line-height:1.15}.comic-stage .comic-pool .preview142{top:0;bottom:auto;right:0}.comic-stage .comic-pool .slot58{right:45px}.comic-page146{display:flex;gap:4px;align-items:center}.comic-page146 button{min-height:32px;padding:2px 9px}.comic-page146 span{font-size:11px;white-space:nowrap}}
 </style><script>
 let candidatePage146=0;
-const landscape146=matchMedia('(orientation:landscape)');
+const landscape146=matchMedia('(orientation:landscape), (orientation:portrait) and (max-width:360px)');
 function candidateLayout146(){const pool=stage.querySelector('.comic-pool');if(!pool)return;const cards=[...pool.children];cards.forEach((el,i)=>el.hidden=landscape146.matches&&Math.floor(i/4)!==candidatePage146);const head=stage.querySelector('.comic-head');head.querySelector('.comic-page146')?.remove();if(!landscape146.matches)return;const nav=document.createElement('div');nav.className='comic-page146';const b=document.createElement('button');b.textContent=candidatePage146?'◀ 前の候補':'次の候補 ▶';b.setAttribute('aria-label',b.textContent);b.onclick=()=>{candidatePage146=1-candidatePage146;candidateLayout146();stage.querySelector('.comic-page146 button')?.focus({preventScroll:true})};const count=document.createElement('span');count.textContent=`候補 ${candidatePage146+1}/2`;nav.append(count,b);head.append(nav)}
 const render146=comicRender;comicRender=function(){render146();candidateLayout146()};
 const climax146=climax;climax=function(){candidatePage146=0;climax146()};
@@ -2335,3 +2335,159 @@ poseCast["白石"].recordMemory="assets/a30f62a64ba3fffbeed9b5bc45bda0dd4e209dec
 const shiraishiRecord340=new Image();shiraishiRecord340.src=poseCast["白石"].recordMemory;
 moods55[4][3]="recordMemory";
 </script>
+
+<style id="short-landscape-evidence341">
+/* Only short landscape dossier: preserve evidence text and illustrations without scrolling. */
+@media (orientation:landscape) and (max-height:340px){
+ #stage .file25dialog{padding:5px!important}
+ #stage .file25dialog .file25head{margin-bottom:2px!important;min-height:26px!important}
+ #stage .file25dialog .file25head button{min-height:28px!important;padding:2px 9px!important}
+ #stage .file25dialog .file25{gap:5px!important;grid-template-columns:minmax(115px,30%) minmax(0,1fr)!important}
+ #stage .file25dialog .file25nav{gap:2px!important}
+ #stage .file25dialog .file25nav .file25num341{display:none!important}
+ #stage .file25dialog .file25nav button{min-height:24px!important;padding:1px 3px!important;font-size:11px!important;line-height:1!important;overflow:hidden!important}
+ #stage .file25dialog .file25body{padding:4px 6px!important;gap:5px!important}
+ #stage .file25dialog .file25body:has(>figure){grid-template-columns:minmax(0,31%) minmax(0,1fr)!important;align-items:stretch!important}
+ #stage .file25dialog .file25body:has(>figure)>figure{height:100%!important;max-height:100%!important;min-height:0!important;gap:2px!important;justify-content:center!important}
+ #stage .file25dialog .file25body:has(>figure)>figure>img,#stage .file25dialog .file25body:has(>figure)>figure>svg{height:calc(100% - 16px)!important;max-height:calc(100% - 16px)!important;width:100%!important;max-width:100%!important;min-height:0!important;flex:1 1 0%!important;object-fit:contain!important}
+ #stage .file25dialog .file25body:has(>figure)>figure>figcaption{font-size:9px!important;line-height:1.15!important}
+ #stage .file25dialog .file25body>div{align-self:center!important;min-height:0!important}
+ #stage .file25dialog .file25body .tag{font-size:10px!important;line-height:1.1!important}
+ #stage .file25dialog .file25body h2{font-size:16px!important;line-height:1.15!important;margin:2px 0!important}
+ #stage .file25dialog .file25body p{font-size:13px!important;line-height:1.35!important;margin:2px 0!important}
+ #stage .file25dialog .file25actions{margin-top:3px!important}
+ #stage .file25dialog .file25actions button{min-height:32px!important;padding:3px 5px!important}
+}
+</style>
+
+<style id="compact-portrait-comic342">
+@media (orientation:portrait) and (max-width:360px){
+ .comic-stage .comic-pool{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(0,1fr));height:166px!important;flex:none!important;gap:4px}
+ .comic-stage .comic-pool>div[hidden]{display:none!important}
+ .comic-stage .comic-pool .comic-choice{padding:2px 46px 2px 2px!important;display:flex;flex-direction:column;gap:2px}
+ .comic-stage .comic-pool .comic-choice small{position:static!important;height:auto!important;min-height:12px;display:block!important;font-size:11px!important;line-height:1.15;overflow-wrap:anywhere}
+ .comic-stage .comic-pool .preview142{top:0;bottom:auto;right:0;width:44px;height:44px}
+ .comic-stage .comic-pool .slot58{right:45px;top:2px}
+ .comic-stage .comic-head{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto;gap:2px 4px;margin-bottom:3px}
+ .comic-stage .comic-head>span:first-child{grid-column:1/3}
+ .comic-stage .comic-head>span:nth-child(2){grid-column:3;text-align:right}
+ .comic-stage .comic-head .inspect177{grid-column:3;grid-row:2;min-height:34px!important;font-size:11px!important;padding:3px 6px!important}
+ .comic-stage .comic-page146{grid-column:1/3;grid-row:2;display:flex;align-items:center;justify-content:flex-start;gap:6px}
+ .comic-stage .comic-page146 button{min-height:32px;padding:3px 8px;font-size:12px}
+ .comic-stage .comic-board{gap:3px!important;}
+}
+</style>
+
+<style id="short-comic-board343">
+/* Tight viewport: keep all five clue captions readable; selected artwork retains the existing full-size inspection control. */
+@media (orientation:landscape) and (max-height:300px), (orientation:portrait) and (max-height:510px) and (max-width:360px){
+ .comic-stage .comic-board .comic-panel, .comic-stage .comic-board .comic-panel-wrap173 .comic-panel{display:flex!important;flex-direction:column!important;justify-content:center;align-items:stretch;gap:2px;padding:2px!important;min-height:0}
+ .comic-stage .comic-board .comic-panel b,.comic-stage .comic-board .comic-panel-wrap173 .comic-panel b{position:static!important;display:block;height:auto!important;min-height:0;line-height:1.1;padding:2px!important;font-size:10px;white-space:normal;overflow:visible;text-align:left}
+ .comic-stage .comic-board .comic-panel small,.comic-stage .comic-board .comic-panel-wrap173 .comic-panel small{display:block;flex:0 0 auto;font-size:10px;line-height:1.15;overflow:visible;white-space:normal;text-align:left;overflow-wrap:anywhere}
+ .comic-stage .comic-board .comic-panel>svg,.comic-stage .comic-board .comic-panel>.comic23-art,.comic-stage .comic-board .board-preview173{display:none!important}
+ .comic-stage .comic-board{flex:1 1 auto;min-height:0}
+ .comic-stage .comic-head .inspect177,.comic-stage .comic-page146 button{min-height:34px!important;padding:3px 6px!important}
+}
+@media (orientation:landscape) and (max-height:300px){
+ .comic-stage .comic-pool{height:62px!important;flex:none!important}
+ .comic-stage .comic-head{margin-bottom:2px!important}
+}
+@media (orientation:portrait) and (max-height:510px) and (max-width:360px){
+ .comic-stage .comic-pool{height:116px!important;flex:none!important}
+ .comic-stage .comic-board .comic-panel.wrong b::after{content:" 要修正";font-size:9px;white-space:nowrap}
+ .comic-stage .comic-board{grid-template-rows:repeat(2,minmax(0,1fr))}
+}
+</style>
+
+<style id="loss-status344">
+#stage.loss344>h2{color:#ffb5c0;text-shadow:0 0 10px #a1446144}
+#stage.loss344 .retry60{color:#e8c9a4}
+</style>
+<script>
+// Revision 344: the defeat screen reports zero lives, not the generic evidence count.
+const status344=status;
+status=function(){
+ const result=status344.apply(this,arguments);
+ if(mode==='lose'){
+  $('status').innerHTML='<span>審議中断</span><span class="life26" aria-label="ライフ 0/5"><span class="empty26">♡♡♡♡♡</span></span>';
+  $('bar').style.width='0%';
+ }
+ return result;
+};
+const set344=set;
+set=function(){
+ stage.classList.remove('loss344');
+ const result=set344.apply(this,arguments);
+ if(mode==='lose'){
+  stage.classList.add('loss344');
+  if(checkpoint32?.phase==='climax')msg('真相と異なるコマがある。');
+  status();
+ }
+ return result;
+};
+</script>
+
+<script>
+// v345: independently authored Shiraishi pose for her direct witness question only.
+poseCast['白石'].witnessQuestion='assets/cd52c935acecf3560c20b0c6fcf1175925e22a782ed4d6ea531c50fe824a70d0.webp';
+const shiraishiWitness345=new Image();shiraishiWitness345.src=poseCast['白石'].witnessQuestion;
+moods55[1][1]='witnessQuestion';
+</script>
+
+<script>
+// v346: independently authored analytical pose for Shiraishi's entry-log question only.
+poseCast['白石'].powerLogQuestion='assets/205672e5bb06397efb0ddbeb15b06a27ab1222b23c7b122cd744e0862496aa80.webp';
+const shiraishiPower346=new Image();shiraishiPower346.src=poseCast['白石'].powerLogQuestion;
+moods55[2][3]='powerLogQuestion';
+</script>
+
+<script>
+// v347: visually distinct, independently authored Shiraishi evidence-explanation portrait.
+poseCast['白石'].photoTimePoint='assets/6f2e8bd8a2de3e2adb89084babca89b4e69e22c91a51ab2da2119c04a1941d55.webp';
+const shiraishiPhoto347=new Image();shiraishiPhoto347.src=poseCast['白石'].photoTimePoint;
+moods55[3][4]='photoTimePoint';
+</script>
+
+<script>
+// v348: independently authored Shiraishi calm explanatory portrait for the exhibition-photo dialogue only.
+poseCast['白石'].exhibitionRecall='assets/a97b3123eab06eada831dbb58da8a5eeb1c6b0d99db349d7dd6d913af15f0e0d.webp';
+const shiraishiExhibition348=new Image();shiraishiExhibition348.src=poseCast['白石'].exhibitionRecall;
+moods55[3][2]='exhibitionRecall';
+</script>
+
+<script>
+// v349: a separately authored diagonal courtroom view for Shiraishi in debate topic 4.
+const courtPhoto349Source='assets/2abf4d5e619d8792acfb60fa5634b763abeb4a65b1d44a34684b2442b27f4d3c.webp';
+const courtPhoto349Image=new Image();courtPhoto349Image.src=courtPhoto349Source;
+const courtPhoto349Render=render;
+render=function(){
+ if(mode!=='debate'||round!==3)return courtPhoto349Render.apply(this,arguments);
+ const had=Object.hasOwn(angles22,'白石'),prior=angles22['白石'];
+ angles22['白石']=courtPhoto349Source;
+ try{return courtPhoto349Render.apply(this,arguments)}
+ finally{if(had)angles22['白石']=prior;else delete angles22['白石'];}
+};
+</script>
+
+<style id="compact-dossier350">
+/* In the smallest views, inspect evidence on a roomy modal instead of clipping the stage-sized text. */
+@media (orientation:landscape) and (max-height:340px), (orientation:portrait) and (max-width:360px) {
+ #stage:has(.file25dialog){isolation:auto!important;overflow:visible!important;transform:none!important;animation:none!important;contain:none!important;z-index:60!important}
+ #stage .file25dialog{position:fixed!important;inset:4px!important;max-height:none!important;max-width:none!important;transform:none!important;box-sizing:border-box;display:flex!important;flex-direction:column!important;align-items:stretch!important;z-index:65!important;padding:6px!important;background:#100d1b!important}
+ #stage .file25dialog .file25head,#stage .file25dialog .file25actions{flex:none}
+ #stage .file25dialog .file25body{min-height:0!important;padding:6px!important}
+ #stage .file25dialog .file25body h2{font-size:16px!important;line-height:1.2!important;margin:3px 0!important}
+ #stage .file25dialog .file25body p{font-size:13px!important;line-height:1.35!important;margin:4px 0!important}
+}
+@media (orientation:landscape) and (max-height:340px) {
+ #stage .file25dialog .file25nav{grid-template-rows:repeat(7,minmax(0,1fr))!important;grid-template-columns:1fr!important}
+}
+@media (orientation:portrait) and (max-width:360px) {
+ #stage .file25dialog .file25{grid-template-columns:1fr!important;grid-template-rows:minmax(112px,auto) minmax(0,1fr)!important;gap:6px!important}
+ #stage .file25dialog .file25nav{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:repeat(4,minmax(26px,1fr))!important;gap:3px!important}
+ #stage .file25dialog .file25nav button{font-size:12px!important;line-height:1.15!important;min-height:26px!important;padding:3px!important}
+ #stage .file25dialog .file25body:has(>figure){grid-template-columns:minmax(0,32%) minmax(0,1fr)!important}
+ #stage .file25dialog .file25body:has(>figure)>figure{height:100%!important;max-height:100%!important;min-height:0!important;justify-content:center!important}
+ #stage .file25dialog .file25body:has(>figure)>figure>img,#stage .file25dialog .file25body:has(>figure)>figure>svg{max-height:calc(100% - 20px)!important;width:100%!important;object-fit:contain!important}
+}
+</style>
